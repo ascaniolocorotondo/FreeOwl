@@ -12,6 +12,10 @@ on:
         description: "Pubblica nei Download (false = solo prova)"
         type: boolean
         default: true
+      version:
+        description: "Versione di LibreWolf (es. 162.0-1). Vuoto = l'ultima sul sito"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -31,8 +35,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION_INPUT: ${{ github.event.inputs.version }}
         run: |
-          version=$(curl -fsSL https://librewolf.net/installation/windows/ \
+          version="$VERSION_INPUT"
+          [ -n "$version" ] || version=$(curl -fsSL https://librewolf.net/installation/windows/ \
             | grep -oP 'librewolf/\K[^/]+(?=/librewolf-[^"]+-windows-x86_64-portable\.zip)' | head -n1)
           [ -n "$version" ] || { echo "Versione non trovata"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"

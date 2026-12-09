@@ -1,5 +1,6 @@
 {
   "policies": {
+    "DisableAppUpdate": true,
     "DisableFirefoxAccounts": false,
     "HttpsOnlyMode": "force_enabled",
     "Cookies": {
